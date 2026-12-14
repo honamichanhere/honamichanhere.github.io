@@ -67,12 +67,20 @@ if (places.length) {
     const uids = [...new Set(Object.values(uni))];
     if (uids.length) {
       const g = await (await fetch(`https://games.roblox.com/v1/games?universeIds=${uids.join(",")}`)).json();
-      const th = await (await fetch(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${uids.join(",")}&returnPolicy=PlaceHolder&size=256x256&format=Png&isCircular=false`)).json();
+      const th = await (await fetch(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${uids.join(",")}&returnPolicy=PlaceHolder&size=512x512&format=Webp&isCircular=false`)).json();
       const gById = Object.fromEntries((g.data || []).map(x => [x.id, x]));
       const tById = Object.fromEntries((th.data || []).map(x => [x.targetId, x.imageUrl]));
+      /* gambar lebar 16:9 untuk kartu Sorotan; tanpa thumbnail unggahan Roblox mengirim logo abu-abu, jadi dilewati */
+      const wById = {};
+      for (const u of uids) {
+        const media = await (await fetch(`https://games.roblox.com/v2/games/${u}/media`)).json();
+        if (!media.data?.length) continue;
+        const wd = await (await fetch(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${u}&countPerUniverse=1&size=768x432&format=Webp`)).json();
+        wById[u] = wd.data?.[0]?.thumbnails?.[0]?.imageUrl;
+      }
       for (const [p, u] of Object.entries(uni)) {
         const x = gById[u]; if (!x) continue;
-        rb[p] = { name: x.name, description: String(x.description || "").replace(/\r/g, "").trim().slice(0, 400), playing: x.playing ?? 0, visits: x.visits ?? 0, image: tById[u] || "" };
+        rb[p] = { name: x.name, description: String(x.description || "").replace(/\r/g, "").trim().slice(0, 400), playing: x.playing ?? 0, visits: x.visits ?? 0, image: tById[u] || "", thumb: wById[u] || "" };
       }
     }
     if (Object.keys(rb).length) { out._roblox = rb; console.log(`Roblox: ${Object.keys(rb).length} game dicek.`); }

@@ -59,6 +59,7 @@
       <nav class="dock-nav" id="nav" aria-label="Sections">
         <i class="dock-ind" id="ind"></i>
         <a href="#bio" data-i18n="dock.bio">Biodata</a>
+        <a href="#highlight" id="nav-highlight" hidden data-i18n="dock.highlight">Sorotan</a>
         <a href="#discover" id="nav-discover" hidden data-i18n="dock.discover">Discover</a>
         <a href="#edit" data-i18n="dock.edit">Edit</a>
         <a href="#store" data-i18n="dock.store">Store</a>
@@ -99,6 +100,15 @@
           <div class="links" id="links"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ========== SOROTAN (game bertanda highlight; muncul hanya kalau ada) ========== -->
+    <section class="blk" id="highlight" hidden>
+      <header class="blk-head" data-reveal>
+        <h2 class="h2" data-i18n="highlight.title"><em>Sorotan</em></h2>
+        <p class="muted" data-i18n="highlight.sub"></p>
+      </header>
+      <div class="hl" id="hl"></div>
     </section>
 
     <!-- ========== DISCOVER (muncul hanya kalau ada item sorotan) ========== -->

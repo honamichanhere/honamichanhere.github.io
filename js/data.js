@@ -295,8 +295,10 @@ window.SCRIPTS = [
    name/desc: (opsional) isi kalau mau memakai teks sendiri, mis. name: "Lost Island", desc: { id: "...", en: "..." }
    image    : (opsional) gambar manual kalau tidak pakai placeId
    discover : (opsional) true atau angka urutan = ikut tampil di blok Discover
+   highlight: (opsional) true = tampil sebagai kartu besar di blok Sorotan (paling atas)
    ========================================================= */
 window.GAMES = [
+  { placeId: 115365945301128, url: "https://www.roblox.com/games/115365945301128/Carx-Drive", highlight: true },
   { placeId: 105281863496499, url: "https://www.roblox.com/games/105281863496499/Lost-Island" },
 ];
 

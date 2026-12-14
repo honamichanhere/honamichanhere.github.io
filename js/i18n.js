@@ -1,6 +1,7 @@
 /* Teks UI dua bahasa. Kunci dipakai lewat atribut data-i18n="kunci" di index.html. */
 window.I18N = {
   id: {
+    "dock.highlight": "Sorotan", "highlight.title": "<em>Sorotan</em>", "highlight.sub": "Game terbaru yang baru saja dirilis.", "game.visit": "Kunjungi Game",
     "dock.discover": "Discover", "discover.title": "<em>Discover</em>", "discover.sub": "Sorotan pilihan: yang terbaru dan paling layak dicoba.",
     "spot.label": "Sorotan", "spot.open": "Lihat", "kind.script": "Script", "kind.video": "Video", "kind.product": "Produk", "kind.game": "Game",
     "other.scripts": "Script & Tools", "other.videos": "Tutorial & Video",
@@ -37,6 +38,7 @@ window.I18N = {
     "msg.video": "Halo, aku suka video \"{n}\" di portofolio kamu. Bisa bikin yang mirip buat aku?",
   },
   en: {
+    "dock.highlight": "Spotlight", "highlight.title": "<em>Spotlight</em>", "highlight.sub": "My newest game release.", "game.visit": "Visit Game",
     "dock.discover": "Discover", "discover.title": "<em>Discover</em>", "discover.sub": "Hand-picked highlights: the newest and most worth trying.",
     "spot.label": "Spotlight", "spot.open": "View", "kind.script": "Script", "kind.video": "Video", "kind.product": "Product", "kind.game": "Game",
     "other.scripts": "Scripts & Tools", "other.videos": "Tutorials & Videos",

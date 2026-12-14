@@ -90,3 +90,6 @@ Roblox memakai API publik, tidak butuh key.
 
 ## Deploy
 GitHub Pages lewat workflow `.github/workflows/pages.yml` (otomatis setiap push ke `main`).
+
+## Sorotan (kartu game di paling atas)
+Beri `highlight: true` pada game di `GAMES`. Kartunya penuh di layar portrait dan setengah lebar di landscape, dengan tombol Kunjungi Game. Gambar memakai thumbnail 16:9 dari Roblox; kalau game belum punya, dipakai ikon game.

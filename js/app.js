@@ -481,6 +481,24 @@
   $("#sx-copy").onclick = async () => { if (curP && curP.loader && await copyText(curP.loader)) toast(t("script.copied")); };
 
   /* ---------- OTHER ---------- */
+  function gameCard(g, key, cta, wide) {
+    const r = (g.placeId && ext.roblox[g.placeId]) || {}, name = L(g.name) || r.name || "Game", image = g.image || (wide && r.thumb) || r.image;
+    return `<article class="game glass"${key ? ` data-key="${key}"` : ""}>
+        <div class="g-img${wide && image === r.image ? " fit" : ""}">${image ? `<img src="${esc(image)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : ico("roblox")}</div>
+        <div class="g-body"><h3>${esc(name)}</h3><p>${esc(L(g.desc) || r.description || "")}</p>
+          ${r.playing != null || r.visits != null ? `<div class="g-stats">${r.playing != null ? `<span><b>${compact(r.playing)}</b> ${esc(t("game.playing"))}</span>` : ""}${r.visits != null ? `<span><b>${compact(r.visits)}</b> ${esc(t("game.visits"))}</span>` : ""}</div>` : ""}
+          ${g.url ? `<a class="btn btn-sm" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(t(cta))}${ico("arrow")}</a>` : `<span class="btn btn-sm btn-ghost" aria-disabled="true">${esc(t("game.soon"))}</span>`}</div>
+      </article>`;
+  }
+
+  /* ---------- SOROTAN (GAMES dengan highlight: true) ---------- */
+  function renderHighlight() {
+    const items = window.GAMES.filter(g => g.highlight);
+    $("#highlight").hidden = $("#nav-highlight").hidden = !items.length;
+    $("#hl").innerHTML = items.map(g => gameCard(g, "", "game.visit", true)).join("");
+    observeReveal($$("#hl .game"), 6);
+  }
+
   function renderOther() {
     /* script & tools */
     $("#scripts").innerHTML = SC.map(s => `
@@ -496,19 +514,11 @@
     OTV().forEach(v => ov.append(makeCard(v)));
     $("#ovideos-h").hidden = !OTV().length;
     /* game */
-    $("#games").innerHTML = window.GAMES.map((g, gi) => {
-      const r = (g.placeId && ext.roblox[g.placeId]) || {}, name = L(g.name) || r.name || "Game", image = g.image || r.image;
-      return `<article class="game glass" data-key="g:${gi}">
-        <div class="g-img">${image ? `<img src="${esc(image)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : ico("roblox")}</div>
-        <div class="g-body"><h3>${esc(name)}</h3><p>${esc(L(g.desc) || r.description || "")}</p>
-          ${r.playing != null || r.visits != null ? `<div class="g-stats">${r.playing != null ? `<span><b>${compact(r.playing)}</b> ${esc(t("game.playing"))}</span>` : ""}${r.visits != null ? `<span><b>${compact(r.visits)}</b> ${esc(t("game.visits"))}</span>` : ""}</div>` : ""}
-          ${g.url ? `<a class="btn btn-sm" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(t("game.play"))}${ico("arrow")}</a>` : `<span class="btn btn-sm btn-ghost" aria-disabled="true">${esc(t("game.soon"))}</span>`}</div>
-      </article>`;
-    }).join("");
+    $("#games").innerHTML = window.GAMES.map((g, gi) => gameCard(g, `g:${gi}`, "game.play")).join("");
     $("#games-h").hidden = !window.GAMES.length;
     $("#olinks").innerHTML = window.OTHER_LINKS.filter(l => l.url).map(l => linkEl(l, false)).join("");
     $("#olinks-h").hidden = !$("#olinks .link");
-    observeReveal([...$$("#scripts .product"), ...$$("#ovideos .card"), ...$$(".game"), ...$$("#olinks .link")], 6);
+    observeReveal([...$$("#scripts .product"), ...$$("#ovideos .card"), ...$$("#games .game"), ...$$("#olinks .link")], 6);
   }
 
   /* ---------- i18n ---------- */
@@ -518,7 +528,7 @@
     document.title = `${S.name} — ${L(S.role)}`;
     $("#lang").dataset.l = lang; $$("#lang button").forEach(b => b.classList.toggle("is-on", b.dataset.lang === lang));
     renderBio(); if (statsDone) { statsDone = false; countUp(); }
-    renderDiscover(); renderSeg(); renderFilters(); renderOrder(); renderStore(); renderOther();
+    renderHighlight(); renderDiscover(); renderSeg(); renderFilters(); renderOrder(); renderStore(); renderOther();
     if (cur) fillModal(); if (curP) fillP();
     labelMore("videos"); labelMore("store");
     requestAnimationFrame(() => { placeSeg(); placeDock(); });
@@ -530,8 +540,8 @@
 
   /* ---------- dock: scroll-spy + indikator ---------- */
   const nav = $("#nav"), ind = $("#ind"), bar = $("#progress");
-  const navMap = Object.fromEntries(["bio", "discover", "edit", "store", "other"].map(id => [id, $(`a[href="#${id}"]`, nav)]));
-  const secs = () => ["bio", "discover", "edit", "store", "other"].filter(id => !navMap[id].hidden);
+  const navMap = Object.fromEntries(["bio", "highlight", "discover", "edit", "store", "other"].map(id => [id, $(`a[href="#${id}"]`, nav)]));
+  const secs = () => ["bio", "highlight", "discover", "edit", "store", "other"].filter(id => !navMap[id].hidden);
   let activeId = "bio";
   function placeDock() {
     if (navMap[activeId].hidden) activeId = "bio";
@@ -656,7 +666,7 @@
     if (st._avora) { ext.avora = st._avora; changed = true; }
     if (!changed) return;
     sortAll(); renderBio(); if (statsDone) { statsDone = false; countUp(); }
-    renderDiscover(); renderStore(); renderCards(); renderOther(); if (cur) fillModal(); if (curP) fillP();
+    renderHighlight(); renderDiscover(); renderStore(); renderCards(); renderOther(); if (cur) fillModal(); if (curP) fillP();
   }).catch(() => {});
 
   /* ---------- boot ---------- */

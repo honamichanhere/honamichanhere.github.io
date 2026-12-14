@@ -537,3 +537,9 @@ em{animation:none;filter:none}
 .search input::-webkit-search-cancel-button{display:none}
 .search button{color:var(--muted);font-size:1.2rem;line-height:1}
 .edit-bar{margin-bottom:1rem;gap:.6rem .9rem}
+
+/* Sorotan: kartu penuh di layar portrait, setengah lebar di landscape */
+.hl{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+@media (orientation:landscape){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tanpa thumbnail 16:9: ikon game ditampilkan utuh */
+.g-img.fit img{object-fit:contain}
